@@ -1,0 +1,6 @@
+2026-11-24 22:40:06,761 - pyswarms.single.local_best - INFO - Optimize for 60 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-24 22:46:07,105 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5120714226314665, best pos: [124.89573811   0.21600119   8.20283462  15.02737332   0.50112227
+   0.96305317   7.31563383   7.57653108]
+2026-11-24 22:46:27,142 - pyswarms.single.local_best - INFO - Optimize for 60 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-24 22:46:34,463 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -3625.1727054607527, best pos: [ 0.4959528 -0.0717952]
+2026-11-24 22:53:47,224 - pyswarms.single.local_best - INFO - Optimize for 60 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
