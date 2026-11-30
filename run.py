@@ -24,7 +24,7 @@ def teste_varios_tratamentos(segments: List[str] = ['1', '1-2'], fit_with_cluste
 
 def teste_treinamento():
     dataset_path = os.getcwd() + os.sep + 'datasets' + os.sep
-    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1ano.csv',
+    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1_2ano.csv',
                      sep=';', low_memory=False, encoding='cp1252')
     train_model(df)
 

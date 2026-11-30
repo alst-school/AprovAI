@@ -9,3 +9,58 @@
  8.46878176e-01 8.90815319e-01 5.84932917e+00 2.94823316e+00]
 2026-11-24 23:09:07,786 - pyswarms.single.local_best - INFO - Optimize for 60 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
 2026-11-24 23:09:09,504 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -5076.160951477417, best pos: [0.35168171 0.06320238]
+2026-11-30 10:21:51,032 - pyswarms.single.local_best - INFO - Optimize for 60 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 10:28:15,841 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5415444322725603, best pos: [2.72625893e+02 8.91031592e-02 6.79097900e+00 9.78459585e+00
+ 7.00709250e-01 9.55310379e-01 2.60910142e+00 5.54309589e+00]
+2026-11-30 10:28:32,406 - pyswarms.single.local_best - INFO - Optimize for 60 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 10:28:40,797 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -4463.314279792217, best pos: [ 0.47611679 -0.25755029]
+2026-11-30 11:03:31,672 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:04:20,542 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5377032616588812, best pos: [4.38404728e+02 1.19914873e-02 6.95870500e+00 1.30675757e+01
+ 6.54236591e-01 7.69437333e-01 4.30665194e+00 3.16460739e+00]
+2026-11-30 11:04:32,149 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:04:32,287 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -2262.6008000934335, best pos: [0.41668741 0.05983886]
+2026-11-30 11:12:30,509 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:13:10,226 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5527722825749793, best pos: [4.42475474e+02 1.90413296e-01 9.62968489e+00 4.74806061e+00
+ 5.74609841e-01 9.72532022e-01 8.65911916e+00 1.48847136e+00]
+2026-11-30 11:13:20,944 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:13:21,064 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -3062.604440697258, best pos: [ 0.44523834 -0.11486974]
+2026-11-30 11:20:45,430 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:21:32,654 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5396223883882945, best pos: [6.21909299e+02 2.24564956e-01 3.68169023e+00 1.23388675e+00
+ 6.26624143e-01 9.40980580e-01 6.62594655e+00 9.65199453e+00]
+2026-11-30 11:21:44,325 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:21:44,491 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -3435.071324029521, best pos: [0.46291768 0.55406063]
+2026-11-30 11:29:37,914 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:30:19,876 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5353468289780536, best pos: [1.93914979e+02 5.17436894e-02 6.49231482e+00 1.07122096e+01
+ 5.06129713e-01 5.82958765e-01 1.84158545e+00 4.31000772e+00]
+2026-11-30 11:30:31,150 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 11:30:31,284 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -3040.108552930391, best pos: [ 0.45492648 -0.68831245]
+2026-11-30 12:13:13,349 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 12:13:54,730 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.6820429137833546, best pos: [2.11046279e+02 3.03116278e-02 3.82183964e+00 8.72499060e+00
+ 5.83440024e-01 8.70201996e-01 3.13941974e+00 4.03171157e+00]
+2026-11-30 12:14:01,005 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 12:14:01,102 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -3329.8232981975743, best pos: [0.44503157 0.05995815]
+2026-11-30 12:19:48,586 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 12:20:28,466 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5824269941539802, best pos: [1.67334678e+02 1.47196689e-02 6.57785575e+00 1.26323828e+01
+ 7.52630831e-01 7.96706698e-01 7.15159423e+00 4.55099249e+00]
+2026-11-30 12:20:43,763 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 12:20:44,116 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -8721.318784260562, best pos: [0.22851199 0.83541971]
+2026-11-30 15:47:18,908 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 15:48:01,383 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.5793294175486995, best pos: [2.08660460e+02 4.18967286e-02 9.06605339e+00 1.22190919e+01
+ 6.21381624e-01 6.97964983e-01 6.47735471e+00 2.55973474e+00]
+2026-11-30 15:48:17,089 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 15:48:17,457 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -3513.2319149065024, best pos: [0.3827862  0.92391509]
+2026-11-30 15:50:51,882 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 15:51:34,422 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.6947544257068667, best pos: [5.24333499e+02 1.83693267e-02 7.95476630e+00 9.03029959e+00
+ 5.62841654e-01 5.01105587e-01 7.47386392e+00 8.57410670e+00]
+2026-11-30 15:51:40,660 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 15:51:40,750 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -2565.3548276701663, best pos: [0.4757625  0.91076085]
+2026-11-30 16:03:51,361 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 16:05:12,962 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.6779976735899634, best pos: [4.07752110e+02 1.91268291e-01 7.04821508e+00 1.40304791e+01
+ 9.10787736e-01 7.63654884e-01 9.99034856e+00 3.47685936e+00]
+2026-11-30 16:05:47,115 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 16:05:47,444 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -3349.9126483371338, best pos: [ 0.43022747 -0.09776317]
+2026-11-30 17:17:35,031 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 17:18:56,839 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -0.6898547836555986, best pos: [4.97452724e+02 2.46128163e-01 4.91734244e+00 9.83751728e+00
+ 5.13063168e-01 6.24439241e-01 8.74890281e+00 2.30280719e+00]
+2026-11-30 17:19:32,507 - pyswarms.single.local_best - INFO - Optimize for 10 iters with {'c1': 0.5, 'c2': 0.5, 'w': 0.7, 'k': 3, 'p': 2}
+2026-11-30 17:19:32,872 - pyswarms.single.local_best - INFO - Optimization finished | best cost: -2525.1861619454353, best pos: [ 0.49405188 -0.50523172]

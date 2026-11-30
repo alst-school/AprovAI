@@ -34,6 +34,12 @@ from src.core.utils import RegisterProcessingTime
 warnings.filterwarnings('ignore')
 
 MODELS_ROOT_PATH = os.getcwd() + os.sep + 'models' + os.sep
+CHARTS_PATH = MODELS_ROOT_PATH + 'charts' + os.sep
+METRICS_PATH = MODELS_ROOT_PATH + 'metrics' + os.sep
+
+# Cria as pastas necessárias logo na importação do módulo
+for _dir in (MODELS_ROOT_PATH, CHARTS_PATH, METRICS_PATH):
+    os.makedirs(_dir, exist_ok=True)
 
 # ============================================================
 # ENGENHARIA DE FEATURES
@@ -573,8 +579,8 @@ def _plotar_evolucao_pso(historico, nome_modelo):
 
     plt.tight_layout()
 
-    caminho = f'pso_evolucao_{nome_modelo}.png'
-    plt.savefig(MODELS_ROOT_PATH + caminho, dpi=150, bbox_inches='tight')
+    caminho = f'{CHARTS_PATH}pso_evolucao_{nome_modelo}.png'
+    plt.savefig(caminho, dpi=150, bbox_inches='tight')
     plt.close(fig)
     print(f"  → Gráfico de evolução salvo: {caminho}")
 
@@ -940,8 +946,8 @@ def _plotar_otimizacao_threshold(df_resultados, metrica, nome_modelo, salvar=Tru
     plt.tight_layout()
 
     if salvar:
-        caminho = f'otimizacao_{coluna_x}_{nome_modelo}.png'
-        plt.savefig(MODELS_ROOT_PATH + caminho, dpi=150, bbox_inches='tight')
+        caminho = f'{CHARTS_PATH}otimizacao_{coluna_x}_{nome_modelo}.png'
+        plt.savefig(caminho, dpi=150, bbox_inches='tight')
         print(f"  → Gráfico salvo: {caminho}")
 
     plt.close(fig)
@@ -1233,7 +1239,7 @@ def diagnosticar_calibracao_c(y_true, probs_pu, nome_modelo: str, probs_obs=None
         axes[1].set_xlim(0, 1)
 
         plt.tight_layout()
-        plt.savefig(MODELS_ROOT_PATH + f'diagnostico_c_{nome_modelo}.png', dpi=150, bbox_inches='tight')
+        plt.savefig(CHARTS_PATH + f'diagnostico_c_{nome_modelo}.png', dpi=150, bbox_inches='tight')
         plt.close(fig)
 
     return {
@@ -1300,7 +1306,7 @@ def _calcular_metricas(modelo, X, y, probs_obs, probs_calibradas, c,
 # PLOTAGEM
 # ============================================================
 def _plotar_metricas(metricas, y, probs_obs, probs_calibradas, nome_modelo,
-                     pasta_graficos=MODELS_ROOT_PATH + 'graficos_metricas',
+                     pasta_graficos=CHARTS_PATH,
                      verbose=True, exibir=False, salvar=True):
     """
     Gera gráficos das métricas do modelo.
@@ -1507,13 +1513,15 @@ def treinar_modelo(df, caminho_salvar='modelo_aprovacao_medicina.pkl',
     # ─────────────────────────────────────────────────────────────
     try:
         diagnostico_c = diagnosticar_calibracao_c(
-            y, probs_pu, probs_obs=probs_obs, c=c,
+            y, probs_pu, nome_modelo,  # <-- nome_modelo adicionado aqui
+            probs_obs=probs_obs, c=c,
             verbose=verbose, plotar=False
         )
     except Exception as e:
         diagnostico_c = None
         if verbose:
             print(f"⚠ Diagnóstico do C falhou: {e}")
+
     # ─────────────────────────────────────────────────────────────
 
     # One-Class SVM
@@ -1648,7 +1656,8 @@ def treinar_modelo(df, caminho_salvar='modelo_aprovacao_medicina.pkl',
             print(f"\nPlotando métricas em: {pasta_graficos}")
         _plotar_metricas(
             metricas, y, probs_obs, probs_calibradas,
-            pasta_graficos,
+            nome_modelo=nome_modelo,
+            pasta_graficos=pasta_graficos,
             verbose=verbose,
             exibir=exibir_graficos,
             salvar=True
@@ -1674,7 +1683,7 @@ def treinar_modelo(df, caminho_salvar='modelo_aprovacao_medicina.pkl',
     }
 
     if salvar_metricas:
-        caminho_json = caminho_salvar.replace('.pkl', '_metricas.json')
+        caminho_json = MODELS_ROOT_PATH + caminho_salvar.replace('.pkl', '_metricas.json')
         metricas_para_json = dict(metricas)
         # Remove arrays grandes do JSON (eles ficam no .pkl)
         metricas_para_json.pop('y_true', None)
@@ -1688,9 +1697,9 @@ def treinar_modelo(df, caminho_salvar='modelo_aprovacao_medicina.pkl',
         if verbose:
             print(f"Métricas salvas em: {caminho_json}")
 
-    joblib.dump(artefatos, caminho_salvar)
+    joblib.dump(artefatos, MODELS_ROOT_PATH + caminho_salvar)
     if verbose:
-        print(f"Modelo salvo em: {caminho_salvar}")
+        print(f"Modelo salvo em: {MODELS_ROOT_PATH}{caminho_salvar}")
 
     return artefatos, metricas
 
@@ -1777,15 +1786,30 @@ def prever(df_alunos, caminho_modelo='modelo_aprovacao_medicina.pkl',
 def carregar_metricas(caminho_modelo='modelo_aprovacao_medicina.pkl'):
     """
     Recupera as métricas de um modelo salvo.
-    """
-    artefatos = joblib.load(caminho_modelo)
-    if 'metricas' in artefatos and artefatos['metricas'] is not None:
-        return artefatos['metricas']
 
+    Aceita um caminho absoluto ou apenas o nome do arquivo
+    (nesse caso assume o diretório MODELS_ROOT_PATH).
+    """
+    # Normaliza o caminho: relativo -> MODELS_ROOT_PATH
+    if not os.path.isabs(caminho_modelo):
+        caminho_modelo = os.path.join(MODELS_ROOT_PATH, caminho_modelo)
+    caminho_modelo = os.path.normpath(caminho_modelo)
+
+    # 1ª tentativa: métricas embutidas no .pkl (mantém y_true/probs_obs)
+    if os.path.exists(caminho_modelo):
+        try:
+            artefatos = joblib.load(caminho_modelo)
+            if isinstance(artefatos, dict) and artefatos.get('metricas') is not None:
+                return artefatos['metricas']
+        except Exception:
+            pass  # cai no fallback do JSON
+
+    # 2ª tentativa: arquivo *_metricas.json ao lado do modelo
     caminho_json = caminho_modelo.replace('.pkl', '_metricas.json')
     if os.path.exists(caminho_json):
         with open(caminho_json, 'r', encoding='utf-8') as f:
             return json.load(f)
+
     return None
 
 
@@ -1930,19 +1954,19 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
                      verbose=True):
     """
     Compara modelo novo com release atual e decide se promove.
-
-    Critérios para promoção:
-    1. Score combinado deve melhorar pelo menos min_melhoria_absoluta
-    2. Melhoria deve ser estatisticamente significativa (p_valor < 0.05)
-    3. Estabilidade das features deve ser >= min_estabilidade_features
-    4. Nenhuma métrica crítica (AP, AUC) pode piorar drasticamente
     """
-    metricas_novas = carregar_metricas(MODELS_ROOT_PATH + caminho_modelo_novo)
+    # FIX: aceita nome simples ou caminho absoluto
+    if not os.path.isabs(caminho_modelo_novo):
+        caminho_modelo_novo = os.path.join(MODELS_ROOT_PATH, caminho_modelo_novo)
+    caminho_modelo_novo = os.path.normpath(caminho_modelo_novo)
+
+    # FIX: não concatena MODELS_ROOT_PATH manualmente
+    metricas_novas = carregar_metricas(caminho_modelo_novo)
     if metricas_novas is None:
         raise ValueError(f"Não foi possível carregar métricas de {caminho_modelo_novo}")
 
     os.makedirs(pasta_releases, exist_ok=True)
-    releases_existentes = [f for f in os.listdir(pasta_releases) if f.endswith('.pkl')]
+    releases_existentes = [f for f in os.listdir(pasta_releases) if f.endswith(caminho_modelo_novo)]
     proxima_versao = len(releases_existentes) + 1
 
     # Primeiro release: promove automaticamente, mas com alerta
@@ -1990,17 +2014,14 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
     )
     variacao_score = comparacao['score_qualidade']['variacao']
 
-    # Critérios de rejeição
     motivos_rejeicao = []
 
-    # 1. Melhoria mínima absoluta
     if variacao_score < min_melhoria_absoluta:
         motivos_rejeicao.append(
             f"Melhoria de score ({variacao_score:+.4f}) abaixo do mínimo "
             f"absoluto ({min_melhoria_absoluta:.4f})"
         )
 
-    # 2. Significância estatística
     if requer_significancia and 'significancia' in comparacao:
         sig = comparacao['significancia']
         if sig['p_valor'] >= p_valor_max:
@@ -2012,7 +2033,6 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
                 f"IC 95% da melhoria inclui zero ({sig['ic_95_inferior']:+.4f})"
             )
 
-    # 3. Estabilidade das features
     if 'estabilidade_features' in comparacao:
         if comparacao['estabilidade_features'] < min_estabilidade_features:
             motivos_rejeicao.append(
@@ -2020,7 +2040,6 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
                 f"({comparacao['estabilidade_features']:.4f} < {min_estabilidade_features:.4f})"
             )
 
-    # 4. Métricas críticas não podem piorar muito
     ap_var = comparacao.get('average_precision', {}).get('variacao', 0)
     auc_var = comparacao.get('auc_roc', {}).get('variacao', 0)
 
@@ -2029,13 +2048,11 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
     if auc_var < -0.03:
         motivos_rejeicao.append(f"AUC caiu significativamente ({auc_var:+.4f})")
 
-    # 5. Melhoria mínima relativa (threshold original)
     if variacao_score < min_melhoria:
         motivos_rejeicao.append(
             f"Melhoria ({variacao_score:+.4f}) abaixo do threshold relativo ({min_melhoria:.4f})"
         )
 
-    # Decisão final
     if motivos_rejeicao:
         if verbose:
             print(f"✗ Modelo NÃO promovido.")
@@ -2075,11 +2092,11 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
 # ============================================================
 # HISTÓRICO
 # ============================================================
-def registrar_historico(metricas, caminho_historico='historico_metricas.json'):
+def registrar_historico(metricas, anos_ensino, caminho_historico=f'{MODELS_ROOT_PATH}historico_metricas'):
     """Acumula métricas de cada treinamento em arquivo JSON."""
     registro = {k: v for k, v in metricas.items() if k not in ['feature_importance', 'y_true', 'probs_obs']}
     registro['feature_importance'] = dict(list(metricas['feature_importance'].items())[:10])
-
+    caminho_historico += f'_{anos_ensino}.json'
     if os.path.exists(caminho_historico):
         with open(caminho_historico, 'r', encoding='utf-8') as f:
             historico = json.load(f)
@@ -2136,15 +2153,14 @@ def train_model(df: pd.DataFrame):
         n_jobs=3,  # paraleliza os treinos (cUIDADO com RAM)
         verbose=True
     )
-    melhor_ratio = resultado_otimizacao['melhor_ratio']
-    melhor_threshold = resultado_otimizacao['melhor_threshold']
-    # """
+    melhor_ratio: int = resultado_otimizacao['melhor_ratio']
 
     # 3. Subamostragem (definida manualmente ou do passo 2)
     print("\n" + "=" * 60)
     print("SUBAMOSTRAGEM")
     print("=" * 60)
-    df_sub = subamostrar_por_proporcao(df, ratio=10, random_state=42)
+    #df_sub = subamostrar_por_proporcao(df, ratio=10, random_state=42)
+    df_sub = subamostrar_por_proporcao(df, ratio=melhor_ratio, random_state=42)
     print(f"Aprovados: {df_sub['aprovado'].sum()}")
     print(f"Não-aprovados: {(df_sub['aprovado'] == 0).sum()}")
 
@@ -2163,8 +2179,8 @@ def train_model(df: pd.DataFrame):
         # PSO
         usar_pso=True,
         modelos_pso=['xgboost'],
-        n_particulas=10,
-        iteracoes_pso=60,
+        n_particulas=5,
+        iteracoes_pso=5,
         otimizar_ocsvm=True,
 
         # Paralelismo
@@ -2187,7 +2203,7 @@ def train_model(df: pd.DataFrame):
     print(f"Ranking: {metricas['ranking_candidatos']}")
 
     # 5. Registrar histórico e promover release
-    registrar_historico(metricas)
+    registrar_historico(metricas, anos_ensino)
     resultado = promover_release(
         f'{nome_modelo}.pkl',
         min_melhoria=0.005,
