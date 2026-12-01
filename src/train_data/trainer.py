@@ -4,6 +4,8 @@ import json
 import shutil
 import time
 import warnings
+from typing import List, Tuple
+
 import numpy as np
 import pandas as pd
 import joblib
@@ -36,6 +38,7 @@ warnings.filterwarnings('ignore')
 MODELS_ROOT_PATH = os.getcwd() + os.sep + 'models' + os.sep
 CHARTS_PATH = MODELS_ROOT_PATH + 'charts' + os.sep
 METRICS_PATH = MODELS_ROOT_PATH + 'metrics' + os.sep
+DATASET_PATH = os.getcwd() + os.sep + 'datasets' + os.sep
 
 # Cria as pastas necessárias logo na importação do módulo
 for _dir in (MODELS_ROOT_PATH, CHARTS_PATH, METRICS_PATH):
@@ -1306,12 +1309,14 @@ def _calcular_metricas(modelo, X, y, probs_obs, probs_calibradas, c,
 # PLOTAGEM
 # ============================================================
 def _plotar_metricas(metricas, y, probs_obs, probs_calibradas, nome_modelo,
-                     pasta_graficos=CHARTS_PATH,
+                     pasta_graficos,
                      verbose=True, exibir=False, salvar=True):
     """
     Gera gráficos das métricas do modelo.
     """
     caminhos_salvos = []
+
+    pasta_graficos = CHARTS_PATH + pasta_graficos
 
     if salvar:
         os.makedirs(pasta_graficos, exist_ok=True)
@@ -1356,7 +1361,7 @@ def _plotar_metricas(metricas, y, probs_obs, probs_calibradas, nome_modelo,
 
     if salvar:
         try:
-            caminho = os.path.join(pasta_graficos, f'metricas_principais{nome_modelo}.png')
+            caminho = os.path.join(pasta_graficos, f'metricas_principais_{nome_modelo}.png')
             plt.savefig(caminho, dpi=150, bbox_inches='tight')
             caminhos_salvos.append(caminho)
             if verbose:
@@ -1387,7 +1392,7 @@ def _plotar_metricas(metricas, y, probs_obs, probs_calibradas, nome_modelo,
 
     if salvar:
         try:
-            caminho = os.path.join(pasta_graficos, f'curva_calibracao{nome_modelo}.png')
+            caminho = os.path.join(pasta_graficos, f'curva_calibracao_{nome_modelo}.png')
             plt.savefig(caminho, dpi=150, bbox_inches='tight')
             caminhos_salvos.append(caminho)
             if verbose:
@@ -1957,7 +1962,7 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
     """
     # FIX: aceita nome simples ou caminho absoluto
     if not os.path.isabs(caminho_modelo_novo):
-        caminho_modelo_novo = os.path.join(MODELS_ROOT_PATH, caminho_modelo_novo)
+        caminho_modelo_novo = os.path.join(caminho_modelo_novo)
     caminho_modelo_novo = os.path.normpath(caminho_modelo_novo)
 
     # FIX: não concatena MODELS_ROOT_PATH manualmente
@@ -1972,7 +1977,7 @@ def promover_release(caminho_modelo_novo, caminho_modelo_atual=None,
     # Primeiro release: promove automaticamente, mas com alerta
     if caminho_modelo_atual is None and proxima_versao == 1:
         destino_pkl = os.path.join(pasta_releases, f"v1_{os.path.basename(caminho_modelo_novo)}")
-        shutil.copy2(caminho_modelo_novo, destino_pkl)
+        shutil.copy2(MODELS_ROOT_PATH + caminho_modelo_novo, destino_pkl)
         json_novo = caminho_modelo_novo.replace('.pkl', '_metricas.json')
         if os.path.exists(json_novo):
             shutil.copy2(json_novo, destino_pkl.replace('.pkl', '_metricas.json'))
@@ -2180,7 +2185,7 @@ def train_model(df: pd.DataFrame):
         usar_pso=True,
         modelos_pso=['xgboost'],
         n_particulas=5,
-        iteracoes_pso=5,
+        iteracoes_pso=2,
         otimizar_ocsvm=True,
 
         # Paralelismo
@@ -2215,3 +2220,15 @@ def train_model(df: pd.DataFrame):
     print(resultado)
 
     register_processing.register_finished()
+
+
+def train_batch(filenames: List[str]):
+    register_processing: RegisterProcessingTime = RegisterProcessingTime(label='Treinamento em batch iniciado')
+    register_processing.register_starting()
+
+    for filename in filenames:
+        df = pd.read_csv(f'{DATASET_PATH}{filename}', sep=';', low_memory=False, encoding='cp1252')
+        print(f'filename = {filename}')
+        train_model(df)
+
+    register_processing.register_finished(label1='Treinamento Batch concluído em', label2='Tempo total do treinamento em bach')

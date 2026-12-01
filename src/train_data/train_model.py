@@ -22,6 +22,7 @@ import time
 import warnings
 import numpy as np
 import pandas as pd
+import pyswarms as ps
 import joblib
 import matplotlib
 matplotlib.use('Agg')
@@ -491,13 +492,6 @@ class TrainModel:
                             w=0.7, c1=0.5, c2=0.5, n_jobs_pso=-1,
                             plotar_evolucao=True):
         """Roda PSO e salva gráfico de evolução em models/charts."""
-        try:
-            import pyswarms as ps
-        except ImportError:
-            raise ImportError(
-                "Biblioteca 'pyswarms' não instalada. Execute: pip install pyswarms"
-            )
-
         if cv is None:
             cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 

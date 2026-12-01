@@ -1,10 +1,10 @@
 import os
 
 import pandas as pd
-from typing import List
+from typing import List, Tuple
 
 from data_processing.data_processing import DataProcessing
-from train_data.trainer import train_model
+from train_data.trainer import train_model, train_batch
 
 
 def teste_tratamento(segment: str = None, fit_with_clustering: bool = False):
@@ -24,9 +24,18 @@ def teste_varios_tratamentos(segments: List[str] = ['1', '1-2'], fit_with_cluste
 
 def teste_treinamento():
     dataset_path = os.getcwd() + os.sep + 'datasets' + os.sep
-    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1_2ano.csv',
+    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1ano.csv',
                      sep=';', low_memory=False, encoding='cp1252')
     train_model(df)
+
+
+def testar_train_batch():
+    arquivos: List[str] = [
+        'Dados_Tratados_20261121_1435_1ano.csv'
+        , 'Dados_Tratados_20261121_1435_2ano.csv'
+        , 'Dados_Tratados_20261121_1435_1_2ano.csv'
+    ]
+    train_batch(arquivos)
 
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
@@ -34,5 +43,6 @@ if __name__ == '__main__':
     # teste_tratamento(segment='1-2-3', fit_with_clustering=True)
     # teste_varios_tratamentos(segments=['1', '2', '3', '1-2', '1-2-3'], fit_with_clustering=True)
     teste_treinamento()
+    # testar_train_batch()
 
 
