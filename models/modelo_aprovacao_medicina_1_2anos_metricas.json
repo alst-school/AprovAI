@@ -1,0 +1,76 @@
+{
+  "modelo": "histgradientboosting",
+  "timestamp": "2026-12-02T15:30:12.743796",
+  "n_amostras": 636,
+  "n_positivos": 106,
+  "n_nao_confirmados": 530,
+  "c_calibracao": 0.5002690422425542,
+  "auc_roc": 0.8816660733357067,
+  "average_precision": 0.5869738603959945,
+  "precision": 0.5833333333333334,
+  "recall": 0.660377358490566,
+  "f1_score": 0.6194690265486725,
+  "threshold": 0.3,
+  "percentil": null,
+  "precision_at_k": 0.6825396825396826,
+  "feature_importance": {},
+  "ranking_candidatos": [
+    {
+      "nome": "histgradientboosting",
+      "ap": 0.6426,
+      "auc": 0.8817,
+      "f1": 0.5529,
+      "score": 0.7203
+    },
+    {
+      "nome": "randomforest",
+      "ap": 0.6075,
+      "auc": 0.8553,
+      "f1": 0.5176,
+      "score": 0.6886
+    },
+    {
+      "nome": "xgboost",
+      "ap": 0.5715,
+      "auc": 0.8566,
+      "f1": 0.5176,
+      "score": 0.6748
+    }
+  ],
+  "usar_pso": true,
+  "params_otimizados": {
+    "xgboost": [
+      579.7041,
+      0.2502,
+      5.494,
+      19.0206,
+      0.9342,
+      0.7934,
+      6.2079,
+      2.5841
+    ]
+  },
+  "historicos_pso": {
+    "xgboost": [
+      0.5544,
+      0.555
+    ]
+  },
+  "diagnostico_c": {
+    "pct_positivos_abaixo_05": 41.509433962264154,
+    "pct_positivos_abaixo_03": 33.9622641509434,
+    "media_prob_positivos": 0.6148184511090854
+  },
+  "otimizacao_threshold": {
+    "threshold_otimo": {
+      "valor": 0.3,
+      "metrica": 0.6195
+    },
+    "percentil_otimo": {
+      "percentil": 81,
+      "threshold": 0.2917,
+      "metrica": 0.6167
+    },
+    "recomendacao": "threshold"
+  }
+}

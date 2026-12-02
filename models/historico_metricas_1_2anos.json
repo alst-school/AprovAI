@@ -1,0 +1,154 @@
+[
+  {
+    "modelo": "histgradientboosting",
+    "timestamp": "2026-11-30T23:44:10.125716",
+    "n_amostras": 636,
+    "n_positivos": 106,
+    "n_nao_confirmados": 530,
+    "c_calibracao": 0.49797557849023644,
+    "auc_roc": 0.8838376646493414,
+    "average_precision": 0.5807974403330356,
+    "precision": 0.5785123966942148,
+    "recall": 0.660377358490566,
+    "f1_score": 0.6167400881057269,
+    "threshold": 0.3121,
+    "percentil": 81,
+    "precision_at_k": 0.6349206349206349,
+    "ranking_candidatos": [
+      {
+        "nome": "histgradientboosting",
+        "ap": 0.6452,
+        "auc": 0.8838,
+        "f1": 0.5412,
+        "score": 0.7199
+      },
+      {
+        "nome": "randomforest",
+        "ap": 0.6123,
+        "auc": 0.8617,
+        "f1": 0.5412,
+        "score": 0.6978
+      },
+      {
+        "nome": "xgboost",
+        "ap": 0.5897,
+        "auc": 0.8595,
+        "f1": 0.5294,
+        "score": 0.6855
+      }
+    ],
+    "usar_pso": true,
+    "params_otimizados": {
+      "xgboost": [
+        174.9958,
+        0.0105,
+        9.3775,
+        8.7945,
+        0.7491,
+        0.8495,
+        1.124,
+        9.2351
+      ]
+    },
+    "historicos_pso": {
+      "xgboost": [
+        0.5717,
+        0.5717
+      ]
+    },
+    "diagnostico_c": {
+      "pct_positivos_abaixo_05": 40.56603773584906,
+      "pct_positivos_abaixo_03": 33.9622641509434,
+      "media_prob_positivos": 0.615626090017255
+    },
+    "otimizacao_threshold": {
+      "threshold_otimo": {
+        "valor": 0.25,
+        "metrica": 0.6154
+      },
+      "percentil_otimo": {
+        "percentil": 81,
+        "threshold": 0.3121,
+        "metrica": 0.6167
+      },
+      "recomendacao": "percentil"
+    },
+    "feature_importance": {}
+  },
+  {
+    "modelo": "histgradientboosting",
+    "timestamp": "2026-12-02T15:30:12.743796",
+    "n_amostras": 636,
+    "n_positivos": 106,
+    "n_nao_confirmados": 530,
+    "c_calibracao": 0.5002690422425542,
+    "auc_roc": 0.8816660733357067,
+    "average_precision": 0.5869738603959945,
+    "precision": 0.5833333333333334,
+    "recall": 0.660377358490566,
+    "f1_score": 0.6194690265486725,
+    "threshold": 0.3,
+    "percentil": null,
+    "precision_at_k": 0.6825396825396826,
+    "ranking_candidatos": [
+      {
+        "nome": "histgradientboosting",
+        "ap": 0.6426,
+        "auc": 0.8817,
+        "f1": 0.5529,
+        "score": 0.7203
+      },
+      {
+        "nome": "randomforest",
+        "ap": 0.6075,
+        "auc": 0.8553,
+        "f1": 0.5176,
+        "score": 0.6886
+      },
+      {
+        "nome": "xgboost",
+        "ap": 0.5715,
+        "auc": 0.8566,
+        "f1": 0.5176,
+        "score": 0.6748
+      }
+    ],
+    "usar_pso": true,
+    "params_otimizados": {
+      "xgboost": [
+        579.7041,
+        0.2502,
+        5.494,
+        19.0206,
+        0.9342,
+        0.7934,
+        6.2079,
+        2.5841
+      ]
+    },
+    "historicos_pso": {
+      "xgboost": [
+        0.5544,
+        0.555
+      ]
+    },
+    "diagnostico_c": {
+      "pct_positivos_abaixo_05": 41.509433962264154,
+      "pct_positivos_abaixo_03": 33.9622641509434,
+      "media_prob_positivos": 0.6148184511090854
+    },
+    "otimizacao_threshold": {
+      "threshold_otimo": {
+        "valor": 0.3,
+        "metrica": 0.6195
+      },
+      "percentil_otimo": {
+        "percentil": 81,
+        "threshold": 0.2917,
+        "metrica": 0.6167
+      },
+      "recomendacao": "threshold"
+    },
+    "feature_importance": {}
+  }
+]

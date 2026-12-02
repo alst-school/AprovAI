@@ -1,0 +1,89 @@
+[
+  {
+    "modelo": "randomforest",
+    "timestamp": "2026-12-02T15:26:52.396390",
+    "n_amostras": 828,
+    "n_positivos": 138,
+    "n_nao_confirmados": 690,
+    "c_calibracao": 0.4232781416004973,
+    "auc_roc": 0.7499789960092418,
+    "average_precision": 0.3341380183695533,
+    "precision": 0.3486238532110092,
+    "recall": 0.5507246376811594,
+    "f1_score": 0.42696629213483145,
+    "threshold": 0.7999999999999999,
+    "percentil": null,
+    "precision_at_k": 0.36585365853658536,
+    "ranking_candidatos": [
+      {
+        "nome": "randomforest",
+        "ap": 0.4303,
+        "auc": 0.75,
+        "f1": 0.3891,
+        "score": 0.5499
+      },
+      {
+        "nome": "histgradientboosting",
+        "ap": 0.4143,
+        "auc": 0.7348,
+        "f1": 0.3801,
+        "score": 0.5356
+      },
+      {
+        "nome": "xgboost",
+        "ap": 0.3908,
+        "auc": 0.7288,
+        "f1": 0.3982,
+        "score": 0.5275
+      }
+    ],
+    "usar_pso": true,
+    "params_otimizados": {
+      "xgboost": [
+        628.18,
+        0.1938,
+        4.098,
+        11.0944,
+        0.5616,
+        0.5316,
+        6.0045,
+        2.3689
+      ]
+    },
+    "historicos_pso": {
+      "xgboost": [
+        0.399,
+        0.4152
+      ]
+    },
+    "diagnostico_c": {
+      "pct_positivos_abaixo_05": 18.115942028985508,
+      "pct_positivos_abaixo_03": 4.3478260869565215,
+      "media_prob_positivos": 0.771385034615691
+    },
+    "otimizacao_threshold": {
+      "threshold_otimo": {
+        "valor": 0.7999999999999999,
+        "metrica": 0.427
+      },
+      "percentil_otimo": {
+        "percentil": 80,
+        "threshold": 0.8933,
+        "metrica": 0.4079
+      },
+      "recomendacao": "threshold"
+    },
+    "feature_importance": {
+      "portugues_media": 0.06553978486723834,
+      "portugues_max": 0.05754823145203124,
+      "media_geral": 0.05224080648229497,
+      "portugues_mediana": 0.051696760596138744,
+      "quimica_media": 0.0494423839480352,
+      "biologia_media": 0.04148571823094974,
+      "matematica_media": 0.040153374765140394,
+      "consistencia_geral": 0.03539458646757297,
+      "matematica_max": 0.03523952466426832,
+      "biologia_mediana": 0.03421394244434947
+    }
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "modelo": "randomforest",
+    "timestamp": "2026-11-30T23:37:25.270719",
+    "n_amostras": 276,
+    "n_positivos": 46,
+    "n_nao_confirmados": 230,
+    "c_calibracao": 0.5830034007884557,
+    "auc_roc": 0.8950850661625709,
+    "average_precision": 0.6057884323034644,
+    "precision": 0.6382978723404256,
+    "recall": 0.6521739130434783,
+    "f1_score": 0.6451612903225806,
+    "threshold": 0.7675,
+    "percentil": 83,
+    "precision_at_k": 0.8148148148148148,
+    "ranking_candidatos": [
+      {
+        "nome": "randomforest",
+        "ap": 0.6745,
+        "auc": 0.8951,
+        "f1": 0.5676,
+        "score": 0.7413
+      },
+      {
+        "nome": "xgboost",
+        "ap": 0.6436,
+        "auc": 0.889,
+        "f1": 0.5676,
+        "score": 0.7266
+      },
+      {
+        "nome": "histgradientboosting",
+        "ap": 0.5763,
+        "auc": 0.8639,
+        "f1": 0.4865,
+        "score": 0.6734
+      }
+    ],
+    "usar_pso": true,
+    "params_otimizados": {
+      "xgboost": [
+        403.5869,
+        0.0232,
+        6.0705,
+        1.8141,
+        0.7327,
+        0.5995,
+        8.3464,
+        5.9365
+      ]
+    },
+    "historicos_pso": {
+      "xgboost": [
+        0.677,
+        0.6779
+      ]
+    },
+    "diagnostico_c": {
+      "pct_positivos_abaixo_05": 15.217391304347826,
+      "pct_positivos_abaixo_03": 8.695652173913043,
+      "media_prob_positivos": 0.7981673634191684
+    },
+    "otimizacao_threshold": {
+      "threshold_otimo": {
+        "valor": 0.5499999999999999,
+        "metrica": 0.6333
+      },
+      "percentil_otimo": {
+        "percentil": 83,
+        "threshold": 0.7675,
+        "metrica": 0.6452
+      },
+      "recomendacao": "percentil"
+    },
+    "feature_importance": {
+      "fisica_qtd_notas": 0.10805801144598137,
+      "fisica_max": 0.09047786889442082,
+      "biologia_media": 0.05264151832128675,
+      "biologia_mediana": 0.052526195704472096,
+      "biologia_min": 0.045208616488025245,
+      "quimica_mediana": 0.04133594451895379,
+      "biologia_std": 0.037495031810948855,
+      "quimica_media": 0.03737117031868324,
+      "fisica_std": 0.037075996647997024,
+      "media_geral": 0.03442293139999898
+    }
+  },
+  {
+    "modelo": "randomforest",
+    "timestamp": "2026-12-02T15:20:44.111034",
+    "n_amostras": 276,
+    "n_positivos": 46,
+    "n_nao_confirmados": 230,
+    "c_calibracao": 0.5849010640982354,
+    "auc_roc": 0.8987712665406428,
+    "average_precision": 0.5949903040309947,
+    "precision": 0.5454545454545454,
+    "recall": 0.782608695652174,
+    "f1_score": 0.6428571428571429,
+    "threshold": 0.6,
+    "percentil": null,
+    "precision_at_k": 0.7777777777777778,
+    "ranking_candidatos": [
+      {
+        "nome": "randomforest",
+        "ap": 0.6685,
+        "auc": 0.8988,
+        "f1": 0.5676,
+        "score": 0.7404
+      },
+      {
+        "nome": "xgboost",
+        "ap": 0.6724,
+        "auc": 0.8864,
+        "f1": 0.5405,
+        "score": 0.7316
+      },
+      {
+        "nome": "histgradientboosting",
+        "ap": 0.5742,
+        "auc": 0.8652,
+        "f1": 0.5135,
+        "score": 0.6785
+      }
+    ],
+    "usar_pso": true,
+    "params_otimizados": {
+      "xgboost": [
+        106.8843,
+        0.0675,
+        7.3514,
+        9.1882,
+        0.7572,
+        0.8598,
+        8.8778,
+        0.8588
+      ]
+    },
+    "historicos_pso": {
+      "xgboost": [
+        0.6644,
+        0.6692
+      ]
+    },
+    "diagnostico_c": {
+      "pct_positivos_abaixo_05": 15.217391304347826,
+      "pct_positivos_abaixo_03": 8.695652173913043,
+      "media_prob_positivos": 0.7992781053510206
+    },
+    "otimizacao_threshold": {
+      "threshold_otimo": {
+        "valor": 0.6,
+        "metrica": 0.6429
+      },
+      "percentil_otimo": {
+        "percentil": 81,
+        "threshold": 0.705,
+        "metrica": 0.6263
+      },
+      "recomendacao": "threshold"
+    },
+    "feature_importance": {
+      "fisica_qtd_notas": 0.11132325377200825,
+      "fisica_max": 0.06960980309326303,
+      "biologia_media": 0.05907529622758415,
+      "biologia_min": 0.051897172092453564,
+      "biologia_mediana": 0.050854642041885584,
+      "quimica_mediana": 0.04197205367081505,
+      "media_geral": 0.04090458742163837,
+      "fisica_std": 0.03907159234838996,
+      "quimica_media": 0.03765591333936148,
+      "biologia_std": 0.0321012941892379
+    }
+  }
+]

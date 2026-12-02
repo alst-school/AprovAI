@@ -11,7 +11,7 @@ import pandas as pd
 import joblib
 import matplotlib
 
-from core.utils import extract_academic_years, academic_years_to_string_sufix
+from src.core.utils import extract_academic_years, academic_years_to_string_sufix
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -2184,8 +2184,8 @@ def train_model(df: pd.DataFrame):
         # PSO
         usar_pso=True,
         modelos_pso=['xgboost'],
-        n_particulas=5,
-        iteracoes_pso=2,
+        n_particulas=20,
+        iteracoes_pso=100,
         otimizar_ocsvm=True,
 
         # Paralelismo
@@ -2232,3 +2232,14 @@ def train_batch(filenames: List[str]):
         train_model(df)
 
     register_processing.register_finished(label1='Treinamento Batch concluído em', label2='Tempo total do treinamento em bach')
+
+
+def list_models() -> List[str]:
+    """
+    Lista os modelos salvos no diretório MODELS_ROOT_PATH.
+    """
+    modelos = []
+    for f in os.listdir(f'{MODELS_ROOT_PATH}'):
+        if f.endswith('.pkl') and not f.endswith('_metricas.pkl'):
+            modelos.append(f)
+    return sorted(modelos)

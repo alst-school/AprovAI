@@ -1,0 +1,107 @@
+{
+  "modelo": "randomforest",
+  "timestamp": "2026-12-02T15:24:00.198260",
+  "n_amostras": 624,
+  "n_positivos": 104,
+  "n_nao_confirmados": 520,
+  "c_calibracao": 0.5192310021657449,
+  "auc_roc": 0.8631102071005918,
+  "average_precision": 0.5302860089605922,
+  "precision": 0.5333333333333333,
+  "recall": 0.5384615384615384,
+  "f1_score": 0.5358851674641149,
+  "threshold": 0.7999999999999999,
+  "percentil": null,
+  "precision_at_k": 0.7096774193548387,
+  "feature_importance": {
+    "qtd_faltas_av": 0.09734657627009176,
+    "fisica_qtd_notas": 0.062021224197799596,
+    "matematica_mediana": 0.04102434467509223,
+    "biologia_mediana": 0.04033893887685023,
+    "quimica_media": 0.039301668547715204,
+    "consistencia_geral": 0.03776069679346341,
+    "quimica_qtd_notas": 0.03681833327250517,
+    "matematica_media": 0.03283930032242293,
+    "biologia_media": 0.03184354054520059,
+    "fisica_media": 0.03160415818506742,
+    "matematica_max": 0.02979311941013542,
+    "producaotextual_std": 0.02942677915119675,
+    "producaotextual_min": 0.028166855199857333,
+    "humanidades_std": 0.024956897781556475,
+    "media_geral": 0.02476190961327093,
+    "fisica_mediana": 0.022373749856816068,
+    "humanidades_media": 0.021021352987868485,
+    "quimica_std": 0.020695464757781737,
+    "producaotextual_media": 0.020277408329054135,
+    "humanidades_mediana": 0.019433186125267787,
+    "biologia_min": 0.019218838376366242,
+    "producaotextual_mediana": 0.018838457804963436,
+    "quimica_min": 0.018604070081592622,
+    "biologia_std": 0.018252588924137874,
+    "quimica_mediana": 0.018105637996496286,
+    "fisica_std": 0.01779631617755218,
+    "portugues_mediana": 0.017705415530360494,
+    "portugues_std": 0.017692627075385096,
+    "portugues_media": 0.015219930300293658,
+    "matematica_std": 0.014324431598789022
+  },
+  "ranking_candidatos": [
+    {
+      "nome": "randomforest",
+      "ap": 0.6148,
+      "auc": 0.8631,
+      "f1": 0.515,
+      "score": 0.6942
+    },
+    {
+      "nome": "xgboost",
+      "ap": 0.58,
+      "auc": 0.852,
+      "f1": 0.491,
+      "score": 0.671
+    },
+    {
+      "nome": "histgradientboosting",
+      "ap": 0.5834,
+      "auc": 0.8539,
+      "f1": 0.479,
+      "score": 0.6707
+    }
+  ],
+  "usar_pso": true,
+  "params_otimizados": {
+    "xgboost": [
+      699.0627,
+      0.241,
+      8.0896,
+      14.4312,
+      0.9635,
+      0.5025,
+      4.7453,
+      6.3498
+    ]
+  },
+  "historicos_pso": {
+    "xgboost": [
+      0.5838,
+      0.5977
+    ]
+  },
+  "diagnostico_c": {
+    "pct_positivos_abaixo_05": 10.576923076923077,
+    "pct_positivos_abaixo_03": 3.8461538461538463,
+    "media_prob_positivos": 0.785542565110029
+  },
+  "otimizacao_threshold": {
+    "threshold_otimo": {
+      "valor": 0.7999999999999999,
+      "metrica": 0.5359
+    },
+    "percentil_otimo": {
+      "percentil": 83,
+      "threshold": 0.7948,
+      "metrica": 0.5333
+    },
+    "recomendacao": "threshold"
+  }
+}
