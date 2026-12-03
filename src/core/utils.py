@@ -6,7 +6,7 @@ from pathlib import Path
 import unicodedata
 import numpy as np
 from datetime import datetime
-from typing import List
+from typing import List, Dict
 
 import pandas as pd
 
@@ -37,7 +37,7 @@ def remover_acentos(texto: str) -> str:
     return "".join(c for c in nfkd if not unicodedata.combining(c))
 
 
-def converter_json_para_dataframe(dados: dict) -> pd.DataFrame:
+def json_to_dataframe(dados: dict) -> pd.DataFrame:
     registro = {}
 
     # Lê 'discipllinas' (como no JSON) ou 'disciplinas' como fallback
@@ -58,7 +58,7 @@ def converter_json_para_dataframe(dados: dict) -> pd.DataFrame:
     return pd.DataFrame([registro]).fillna(np.nan, inplace=True)
 
 
-def dataframe_para_json(linha: pd.Series) -> dict:
+def dataframe_to_json(linha: pd.Series) -> dict:
     # Expressão regular para extrair: disciplina, ano_ensino, tipo_av (av1, av2...), unid
     padrao = re.compile(r'^#([^#]+)#_(\d+)_(av\d+)_(\d+)uni$')
 
@@ -162,3 +162,26 @@ class RegisterProcessingTime:
         print(f" {label1}: {end_time.strftime('%d/%m/%Y %H:%M:%S')}")
         print(f" {label2}: {hours}h {minutes}m {seconds:.2f}s")
         print("-" * 50)
+
+
+
+def create_mocked_bulletin_json(df: pd.DataFrame) -> List[Dict[str, str]]:
+    """
+    Função para criar um boletim falso a partir de um DataFrame de entrada.
+    Esta função gera um novo DataFrame com colunas de notas fictícias para cada disciplina e ano de ensino.
+
+    Args:
+        df (pd.DataFrame): DataFrame contendo os dados de entrada.
+    Returns:
+        List[Dict[str, str]]: Lista de dicionários representando o boletim falso.
+    """
+    fake_boletim = []
+    amostra_aprovados = df[df['aprovado'] == 1].sample(n=5).copy()
+    amostra_reprovados = df[df['aprovado'] == 0].sample(n=5).copy()
+    for i in range(5):
+        bulletin = dataframe_to_json(amostra_aprovados.iloc[i])
+        fake_boletim.append(bulletin)
+        bulletin = dataframe_to_json(amostra_reprovados.iloc[i])
+        fake_boletim.append(bulletin)
+
+    return fake_boletim

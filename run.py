@@ -4,7 +4,9 @@ import numpy as np
 import pandas as pd
 from typing import List, Tuple
 
+from core.utils import json_to_dataframe
 from data_processing.data_processing import DataProcessing
+from prediction import predict_approval, predict_approval_from_json
 from src.train_data.trainer import train_model, train_batch, list_models
 
 
@@ -187,11 +189,12 @@ def testar_dataframe_para_json():
 def testar_predict_aproval():
     dataset_path = os.getcwd() + os.sep + 'datasets' + os.sep
     df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1ano.csv',
-                     sep=';', low_memory=False, encoding='cp1252')
+                     sep=';', low_memory=False, encoding='cp1252')#1ano=586, 842, 980, 1571
     from prediction import predict_approval
-    df_result, features = predict_approval(df.iloc[10], return_features=True)
+    #print(df.iloc[586].T)
+    df_result, features = predict_approval(df.iloc[1571], return_features=True)
     print(df_result.T)
-    print(features.T)
+    #print(features.T)
 
 
 def testar_buscar_modelo_padrao_para_dados():
@@ -201,6 +204,37 @@ def testar_buscar_modelo_padrao_para_dados():
     from core.utils import get_default_model_for_input_data
     modelo_padrao = get_default_model_for_input_data(df)
     print(f'Modelo padrão para os dados: {modelo_padrao}')
+
+
+def testar_create_mocked_bulletin_json():
+    dataset_path = os.getcwd() + os.sep + 'datasets' + os.sep
+    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1ano.csv',
+                     sep=';', low_memory=False, encoding='cp1252')
+    from core.utils import create_mocked_bulletin_json
+    boletim_falso = create_mocked_bulletin_json(df)
+    print(json.dumps(boletim_falso, indent=4, ensure_ascii=False))
+
+
+def testar_fake_bulletin_json():
+    dataset_path = os.getcwd() + os.sep + 'datasets' + os.sep
+    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1_2ano.csv',
+                     sep=';', low_memory=False, encoding='cp1252')
+    from core.utils import create_mocked_bulletin_json
+    boletim_falso = create_mocked_bulletin_json(df)
+    for item in boletim_falso:
+        bulletin = json_to_dataframe(item)
+        df_result, features = predict_approval(bulletin.iloc[0], return_features=True)
+        print(df_result.T)
+
+def testar_predict_approval_from_json():
+    dataset_path = os.getcwd() + os.sep + 'datasets' + os.sep
+    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1_2ano.csv',
+                     sep=';', low_memory=False, encoding='cp1252')
+    from core.utils import create_mocked_bulletin_json
+    boletim_falso = create_mocked_bulletin_json(df)
+    for item in boletim_falso:
+        df_result, features = predict_approval_from_json(item, return_features=True)
+        print(df_result.T)
 
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
@@ -212,5 +246,8 @@ if __name__ == '__main__':
     # testar_json_to_dataframe()
     # testar_dataframe_para_json()
     # testar_buscar_modelo_padrao_para_dados()
-    testar_predict_aproval()
+    # testar_create_mocked_bulletin_json()
+    # testar_fake_bulletin_json()
+    testar_predict_approval_from_json()
+    # testar_predict_aproval()
 
