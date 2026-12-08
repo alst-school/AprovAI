@@ -22,8 +22,19 @@ class DataProcessing:
         self.__datasets_path = spath + os.sep + 'datasets' + os.sep
         self.__DISCIPLINAS_MEDICINA = ['biologia', 'fisica', 'quimica', 'matematica', 'portugues', 'producaotextual', 'humanidades']
 
-    def process_data(self, csv_names: List[Tuple[str, str]], verbose: bool = True, segment: str = None,
-                     fit_with_clustering: bool = False) -> DataFrame:
+    def process_data(self, csv_names: List[Tuple[str, str]], verbose: bool = True,
+                                        segments: List[str] = ['1', '2', '3', '1-2', '1-2-3'],
+                                        fit_with_clustering: bool = False, just_filenames: bool = True) -> List[str]:
+        results = []
+        for segment in segments:
+            _, filename = self.__process_data(csv_names, verbose=verbose, segment=segment,
+                                              fit_with_clustering=fit_with_clustering)
+            results.append(filename.replace(self.__datasets_path, '') if just_filenames else filename)
+
+        return results
+
+    def __process_data(self, csv_names: List[Tuple[str, str]], verbose: bool = True, segment: str = None,
+                     fit_with_clustering: bool = False) -> Tuple[DataFrame, str]:
         """
         :param fit_with_clustering: Se True, ajusta o dataset clusterizando os dados com kmeans e marcando
             os aprovados com base nos clusters. Se False, apenas processa os dados sem ajuste.
@@ -157,7 +168,7 @@ class DataProcessing:
             self.record_processing_time(tempo_inicio)
 
 
-        return df_completo
+        return df_completo, filename
 
 
 

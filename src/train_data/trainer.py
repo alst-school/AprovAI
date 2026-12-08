@@ -2114,7 +2114,7 @@ def registrar_historico(metricas, anos_ensino, caminho_historico=f'{MODELS_ROOT_
         json.dump(historico, f, indent=2, ensure_ascii=False)
 
 
-def train_model(df: pd.DataFrame):
+def train_model(df: pd.DataFrame, pso_particles:int = 20, pso_iterations:int = 100):
     # ============================================================
     # EXECUÇÃO (exemplo de uso) 1º ano
     # ============================================================
@@ -2184,8 +2184,8 @@ def train_model(df: pd.DataFrame):
         # PSO
         usar_pso=True,
         modelos_pso=['xgboost'],
-        n_particulas=20,
-        iteracoes_pso=100,
+        n_particulas=pso_particles,
+        iteracoes_pso=pso_iterations,
         otimizar_ocsvm=True,
 
         # Paralelismo
@@ -2222,14 +2222,14 @@ def train_model(df: pd.DataFrame):
     register_processing.register_finished()
 
 
-def train_batch(filenames: List[str]):
+def train_batch(filenames: List[str], pso_particles:int = 20, pso_iterations:int = 100):
     register_processing: RegisterProcessingTime = RegisterProcessingTime(label='Treinamento em batch iniciado')
     register_processing.register_starting()
 
     for filename in filenames:
         df = pd.read_csv(f'{DATASET_PATH}{filename}', sep=';', low_memory=False, encoding='cp1252')
         print(f'filename = {filename}')
-        train_model(df)
+        train_model(df, pso_particles=pso_particles, pso_iterations=pso_iterations)
 
     register_processing.register_finished(label1='Treinamento Batch concluído em', label2='Tempo total do treinamento em bach')
 

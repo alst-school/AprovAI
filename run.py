@@ -1,28 +1,31 @@
 import os
-import numpy as np
-
-import pandas as pd
-from typing import List, Tuple
+from typing import List
 
 from core.utils import json_to_dataframe
 from data_processing.data_processing import DataProcessing
+from pipeline.pipeline import run_pipeline
 from prediction import predict_approval, predict_approval_from_json
 from src.train_data.trainer import train_model, train_batch, list_models
 
 
-def teste_tratamento(segment: str = None, fit_with_clustering: bool = False):
+def teste_tratamento(segment: str, fit_with_clustering: bool = False):
     data_processing = DataProcessing()
     arquivos = [
         ('2023 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2023.csv')
         ,('2024 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2024.csv')
         ,('2025 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2025.csv')
     ]
-    data_processing.process_data(arquivos, verbose=True, segment=segment, fit_with_clustering=fit_with_clustering)
+    data_processing.process_data(arquivos, verbose=True, segments=[segment], fit_with_clustering=fit_with_clustering)
 
 
 def teste_varios_tratamentos(segments: List[str] = ['1', '1-2'], fit_with_clustering: bool = False):
-    for segment in segments:
-        teste_tratamento(segment=segment, fit_with_clustering=fit_with_clustering)
+    data_processing = DataProcessing()
+    arquivos = [
+        ('2023 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2023.csv')
+        , ('2024 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2024.csv')
+        , ('2025 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2025.csv')
+    ]
+    data_processing.process_data(arquivos, verbose=True, segments=segments, fit_with_clustering=fit_with_clustering)
 
 
 def teste_treinamento():
@@ -188,11 +191,12 @@ def testar_dataframe_para_json():
 
 def testar_predict_aproval():
     dataset_path = os.getcwd() + os.sep + 'datasets' + os.sep
-    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1ano.csv',
+    df = pd.read_csv(f'{dataset_path}Dados_Tratados_20261121_1435_1_2ano.csv',
                      sep=';', low_memory=False, encoding='cp1252')#1ano=586, 842, 980, 1571
     from prediction import predict_approval
     #print(df.iloc[586].T)
-    df_result, features = predict_approval(df.iloc[1571], return_features=True)
+    df_result, features = predict_approval(df.iloc[596], return_features=True)
+    print(type(df_result))
     print(df_result.T)
     #print(features.T)
 
@@ -236,6 +240,17 @@ def testar_predict_approval_from_json():
         df_result, features = predict_approval_from_json(item, return_features=True)
         print(df_result.T)
 
+
+def testar_run_pipline():
+    arquivos = [
+        ('2023 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2023.csv')
+        , ('2024 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2024.csv')
+        , ('2025 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2025.csv')
+    ]
+    run_pipeline(arquivos, verbose=True, segments=['1', '2', '3', '1-2', '1-2-3'],
+                 pso_particles=20, pso_iterations=200)
+
+
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
     # test_segment()
@@ -248,6 +263,6 @@ if __name__ == '__main__':
     # testar_buscar_modelo_padrao_para_dados()
     # testar_create_mocked_bulletin_json()
     # testar_fake_bulletin_json()
-    testar_predict_approval_from_json()
+    # testar_predict_approval_from_json()
     # testar_predict_aproval()
-
+    testar_run_pipline()
