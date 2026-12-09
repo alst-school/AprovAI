@@ -1,16 +1,17 @@
+import json
 from typing import Any
 
 import joblib
 import numpy as np
 import pandas as pd
 
-from core.utils import get_default_model_for_input_data, RELEASE_MODELS, json_to_dataframe
+from core.utils import get_default_model_for_input_data, RELEASE_MODELS, json_to_dataframe, fill_input_data
 from train_data.trainer import criar_features
 
 
 def predict_approval(series: pd.Series, model_name=None,
                      return_features=False, threshold=None, percentil=None,
-                     prob_base=None, simplify: bool = True):
+                     prob_base=None, simplify: bool = True) -> dict:
     """
     Função para prever a aprovação de registros em um DataFrame usando um modelo treinado.
 
@@ -109,30 +110,35 @@ def predict_approval(series: pd.Series, model_name=None,
             return 'MUITO BAIXA'
 
     if simplify:
-        resultado = pd.DataFrame({
-            'confianca_aprovacao': [classificar(p, o, s) for p, o, s in zip(prob_pu, prob_oneclass, score_final)],
-            'media_geral': features['media_geral'].values,
-            'aprovacao_esperada': aprovacao_esperada,
-        }, index=df.index)
+        resultado = {
+            'confianca_aprovacao': [classificar(p, o, s) for p, o, s in zip(prob_pu, prob_oneclass, score_final)][0],
+            'media_geral': features['media_geral'].values[0],
+            'aprovacao_esperada': aprovacao_esperada[0],
+        }
     else:
-        resultado = pd.DataFrame({
-            'prob_pu': prob_pu,
-            'prob_oneclass': prob_oneclass,
-            'score_final': score_final,
+        resultado = {
+            'prob_pu': prob_pu[0],
+            'prob_oneclass': prob_oneclass[0],
+            'score_final': score_final[0],
             'threshold': threshold_efetivo,
-            'confianca_aprovacao': [classificar(p, o, s) for p, o, s in zip(prob_pu, prob_oneclass, score_final)],
-            'media_geral': features['media_geral'].values,
-            'aprovacao_esperada': aprovacao_esperada,
-        }, index=df.index)
+            'confianca_aprovacao': [classificar(p, o, s) for p, o, s in zip(prob_pu, prob_oneclass, score_final)][0],
+            'media_geral': features['media_geral'].values[0],
+            'aprovacao_esperada': aprovacao_esperada[0],
+        }
+
+    result = resultado
+    result['model_name'] = model_name
 
     if return_features:
-        return resultado, features
-    return resultado
+        result['extra_features'] = json.loads(json.dumps(features.to_dict(orient='list')))
+
+    return result
 
 
 def predict_approval_from_json(data: dict, model_name=None, return_features=False,
                                threshold=None, percentil=None, prob_base=None, simplify: bool = True):
-    df = json_to_dataframe(data)
+    input_data = fill_input_data(data)
+    df = json_to_dataframe(input_data)
     return predict_approval(df.iloc[0], model_name=model_name,
                             return_features=return_features,
                             threshold=threshold,

@@ -10,6 +10,7 @@ from pandas.core.frame import DataFrame
 from datetime import datetime
 
 from data_processing.kmeans import Cluster
+from core.utils import SUBJECTS
 
 
 class DataProcessing:
@@ -20,10 +21,10 @@ class DataProcessing:
         spath = os.getcwd()
         self.__skip_columns = ['mat_alumat', 'nome', 'turma_nome', 'fk_unidade', 'fk_serie', 'materia_nome']
         self.__datasets_path = spath + os.sep + 'datasets' + os.sep
-        self.__DISCIPLINAS_MEDICINA = ['biologia', 'fisica', 'quimica', 'matematica', 'portugues', 'producaotextual', 'humanidades']
+        self.__DISCIPLINAS_MEDICINA = SUBJECTS
 
     def process_data(self, csv_names: List[Tuple[str, str]], verbose: bool = True,
-                                        segments: List[str] = ['1', '2', '3', '1-2', '1-2-3'],
+                                        segments: List[str] = ['1', '2', '3', '1-2', '2-3', '1-2-3'],
                                         fit_with_clustering: bool = False, just_filenames: bool = True) -> List[str]:
         results = []
         for segment in segments:

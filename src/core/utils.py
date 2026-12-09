@@ -12,6 +12,8 @@ import pandas as pd
 
 
 RELEASE_MODELS = os.getcwd() + os.sep + 'models' + os.sep + 'releases'
+SUBJECTS = ['biologia', 'fisica', 'quimica', 'matematica', 'portugues', 'producaotextual', 'humanidades']
+UNITS = [1, 2, 3]
 
 
 def extract_academic_years(df: pd.DataFrame) -> List[int]:
@@ -20,6 +22,17 @@ def extract_academic_years(df: pd.DataFrame) -> List[int]:
     # 2. Remove valores nulos (colunas que não seguem o padrão), converte para inteiro e pega os únicos
     academic_years = list(map(int, sorted(extracted_years.dropna().astype(int).unique().tolist())))
     #print(f'anos letivos = {academic_years}')
+
+    return academic_years
+
+
+def extract_academic_years_from_dict(data: dict) -> list[int]:
+    subjects_list = data.get("discipllinas") or data.get("disciplinas", [])
+    academic_years = sorted({
+        item["ano_ensino"]
+        for item in subjects_list
+        if "ano_ensino" in item and item["ano_ensino"] is not None
+    })
 
     return academic_years
 
@@ -125,7 +138,7 @@ def get_default_model_for_input_data(df: pd.DataFrame):
     releases_dir = Path(RELEASE_MODELS)
     models = [f.name for f in releases_dir.glob(f'*{academic_years}.pkl') if f.is_file()]
     sorted_models = sorted(models, key=extrair_versao, reverse=True)
-    print(sorted_models)
+    # print(sorted_models)
 
     return sorted_models[0]
 
@@ -185,3 +198,45 @@ def create_mocked_bulletin_json(df: pd.DataFrame) -> List[Dict[str, str]]:
         fake_boletim.append(bulletin)
 
     return fake_boletim
+
+
+def fill_input_data(input_data: dict) -> dict:
+    # 1. Builds the complete empty structure (with None) and a fast-lookup index O(1)
+    subjects_list = []
+    lookup_index = {}  # Key: (disciplina, ano_ensino, uni) -> reference to unit dict
+    academic_years = extract_academic_years_from_dict(input_data)
+
+    for subject in SUBJECTS:
+        for year in academic_years:
+            evaluations = []
+            for unit in UNITS:
+                unit_block = {"uni": unit, "av1": None, "av2": None, "av3": None}
+                evaluations.append(unit_block)
+                lookup_index[(subject, year, unit)] = unit_block
+
+            subjects_list.append({
+                "disciplina": subject,
+                "ano_ensino": year,
+                "avaliacoes": evaluations
+            })
+
+    final_structure = {"discipllinas": subjects_list}
+
+    # 2. Populates values from input_data (if provided)
+    if input_data:
+        input_items = input_data.get("discipllinas") or input_data.get("disciplinas", [])
+
+        for item in input_items:
+            subject = item.get("disciplina")
+            year = item.get("ano_ensino")
+
+            for evaluation in item.get("avaliacoes", []):
+                unit = evaluation.get("uni") if "uni" in evaluation else evaluation.get("unid")
+                target_block = lookup_index.get((subject, year, unit))
+
+                if target_block:
+                    for key in ("av1", "av2", "av3"):
+                        if key in evaluation and evaluation[key] is not None:
+                            target_block[key] = evaluation[key]
+
+    return final_structure

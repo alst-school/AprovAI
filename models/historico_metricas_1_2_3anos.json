@@ -1,0 +1,292 @@
+[
+  {
+    "modelo": "randomforest",
+    "timestamp": "2026-12-08T22:22:10.466021",
+    "n_amostras": 894,
+    "n_positivos": 149,
+    "n_nao_confirmados": 745,
+    "c_calibracao": 0.5236988606799613,
+    "auc_roc": 0.8777082113418314,
+    "average_precision": 0.5489287857830437,
+    "precision": 0.4819277108433735,
+    "recall": 0.8053691275167785,
+    "f1_score": 0.6030150753768844,
+    "threshold": 0.65,
+    "percentil": null,
+    "precision_at_k": 0.5955056179775281,
+    "ranking_candidatos": [
+      {
+        "nome": "randomforest",
+        "ap": 0.6147,
+        "auc": 0.8777,
+        "f1": 0.5105,
+        "score": 0.699
+      },
+      {
+        "nome": "xgboost",
+        "ap": 0.5854,
+        "auc": 0.8618,
+        "f1": 0.4686,
+        "score": 0.6726
+      },
+      {
+        "nome": "histgradientboosting",
+        "ap": 0.5378,
+        "auc": 0.8341,
+        "f1": 0.4519,
+        "score": 0.6392
+      }
+    ],
+    "usar_pso": true,
+    "params_otimizados": {
+      "xgboost": [
+        491.4748,
+        0.014,
+        7.1213,
+        10.1538,
+        0.9828,
+        0.9956,
+        0.1781,
+        0.4283
+      ]
+    },
+    "historicos_pso": {
+      "xgboost": [
+        0.5945,
+        0.5945,
+        0.5945,
+        0.5945,
+        0.5945,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999,
+        0.5999
+      ]
+    },
+    "diagnostico_c": {
+      "pct_positivos_abaixo_05": 11.409395973154362,
+      "pct_positivos_abaixo_03": 4.697986577181208,
+      "media_prob_positivos": 0.8229408124063353
+    },
+    "otimizacao_threshold": {
+      "threshold_otimo": {
+        "valor": 0.65,
+        "metrica": 0.603
+      },
+      "percentil_otimo": {
+        "percentil": 80,
+        "threshold": 0.7917,
+        "metrica": 0.5854
+      },
+      "recomendacao": "threshold"
+    },
+    "feature_importance": {
+      "matematica_max": 0.05574074490866813,
+      "qtd_faltas_av": 0.042267512432042985,
+      "matematica_qtd_notas": 0.03681474413699423,
+      "producaotextual_media": 0.03404852784646733,
+      "portugues_qtd_notas": 0.03261124300898487,
+      "quimica_media": 0.03205921901229963,
+      "biologia_media": 0.03130805671537566,
+      "producaotextual_qtd_notas": 0.029986504983891615,
+      "producaotextual_std": 0.02984426436017123,
+      "producaotextual_max": 0.02924772522159787
+    }
+  },
+  {
+    "modelo": "randomforest",
+    "timestamp": "2026-12-09T00:02:13.667555",
+    "n_amostras": 894,
+    "n_positivos": 149,
+    "n_nao_confirmados": 745,
+    "c_calibracao": 0.5254487971257411,
+    "auc_roc": 0.8773568758164046,
+    "average_precision": 0.5401313250712416,
+    "precision": 0.4879032258064516,
+    "recall": 0.8120805369127517,
+    "f1_score": 0.6095717884130982,
+    "threshold": 0.65,
+    "percentil": null,
+    "precision_at_k": 0.5280898876404494,
+    "ranking_candidatos": [
+      {
+        "nome": "randomforest",
+        "ap": 0.6149,
+        "auc": 0.8774,
+        "f1": 0.5105,
+        "score": 0.699
+      },
+      {
+        "nome": "xgboost",
+        "ap": 0.558,
+        "auc": 0.8459,
+        "f1": 0.4686,
+        "score": 0.6553
+      },
+      {
+        "nome": "histgradientboosting",
+        "ap": 0.5381,
+        "auc": 0.8342,
+        "f1": 0.4519,
+        "score": 0.6393
+      }
+    ],
+    "usar_pso": true,
+    "params_otimizados": {
+      "xgboost": [
+        556.8168,
+        0.1479,
+        5.6346,
+        5.2614,
+        0.9871,
+        0.7337,
+        6.7874,
+        1.6043
+      ]
+    },
+    "historicos_pso": {
+      "xgboost": [
+        0.5752,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.5991,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035,
+        0.6035
+      ]
+    },
+    "diagnostico_c": {
+      "pct_positivos_abaixo_05": 12.751677852348994,
+      "pct_positivos_abaixo_03": 4.697986577181208,
+      "media_prob_positivos": 0.8247551354439286
+    },
+    "otimizacao_threshold": {
+      "threshold_otimo": {
+        "valor": 0.65,
+        "metrica": 0.6096
+      },
+      "percentil_otimo": {
+        "percentil": 81,
+        "threshold": 0.8303,
+        "metrica": 0.5768
+      },
+      "recomendacao": "threshold"
+    },
+    "feature_importance": {
+      "matematica_max": 0.05841467726655648,
+      "qtd_faltas_av": 0.04114486349943631,
+      "matematica_qtd_notas": 0.03577217601866564,
+      "producaotextual_media": 0.034204711431353556,
+      "portugues_qtd_notas": 0.03211399665391024,
+      "biologia_media": 0.03145367450724113,
+      "producaotextual_std": 0.03092436191934329,
+      "quimica_media": 0.029508953076146177,
+      "producaotextual_qtd_notas": 0.029201480313983078,
+      "quimica_std": 0.027371278614900584
+    }
+  }
+]

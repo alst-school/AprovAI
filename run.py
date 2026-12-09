@@ -195,10 +195,9 @@ def testar_predict_aproval():
                      sep=';', low_memory=False, encoding='cp1252')#1ano=586, 842, 980, 1571
     from prediction import predict_approval
     #print(df.iloc[586].T)
-    df_result, features = predict_approval(df.iloc[596], return_features=True)
-    print(type(df_result))
-    print(df_result.T)
-    #print(features.T)
+    df_result = predict_approval(df.iloc[596], return_features=False, simplify=True)
+    # print(type(df_result))
+    print(df_result)
 
 
 def testar_buscar_modelo_padrao_para_dados():
@@ -247,8 +246,35 @@ def testar_run_pipline():
         , ('2024 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2024.csv')
         , ('2025 - Boletins.csv', 'Aprovados - MEDICINA - Turma de 2025.csv')
     ]
-    run_pipeline(arquivos, verbose=True, segments=['1', '2', '3', '1-2', '1-2-3'],
-                 pso_particles=20, pso_iterations=200)
+    run_pipeline(arquivos, verbose=True, segments=['1', '2', '3', '1-2', '2-3', '1-2-3'],
+                 pso_particles=5, pso_iterations=60)
+
+
+def testar_fill_input_data():
+    from core.utils import fill_input_data
+    dados_json = {
+        "discipllinas": [
+            {
+                "disciplina": "biologia",
+                "ano_ensino": 1,
+                "avaliacoes": [
+                    {"uni": 1, "av1": 7.0, "av2": 8.5, "av3": 8.0},
+                    {"uni": 2, "av1": 8.0, "av2": None, "av3": None},
+                ]
+            },
+            {
+                "disciplina": "matematica",
+                "ano_ensino": 2,
+                "avaliacoes": [
+                    {"uni": 1, "av1": 7.0, "av2": 8.5, "av3": 8.0},
+                    {"uni": 2, "av1": 8.0, "av2": 9.5, "av3": 7.0},
+                    {"uni": 3, "av1": 9.0, "av2": None, "av3": None}
+                ]
+            }
+        ]
+    }
+    resultado = fill_input_data(dados_json)
+    print(json.dumps(resultado, indent=4))
 
 
 # Press the green button in the gutter to run the script.
@@ -266,3 +292,4 @@ if __name__ == '__main__':
     # testar_predict_approval_from_json()
     # testar_predict_aproval()
     testar_run_pipline()
+    # testar_fill_input_data()
